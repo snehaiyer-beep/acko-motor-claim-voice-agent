@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).parent
 BASE = "https://api.bolna.ai"
 TEMPLATE_NAME = "CareFirst Clinic"  # practice agent: voice, STT, LLM and telephony settings
 AGENT_NAME = "Acko Motor Claims"
-WELCOME = ("Hello, this is the Acko claim line. I can speak English or Hindi. "
+WELCOME = ("Hello, this is the आको claim line. I can speak English or Hindi. "
            "Which language would you like? आप हिंदी में भी बात कर सकते हैं।")
 
 env = dict(line.split("=", 1) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines() if "=" in line)
@@ -57,7 +57,9 @@ template = next(a for a in api("GET", "/v2/agent/all") if a["agent_name"] == TEM
 task = copy.deepcopy(template["tasks"][0])
 task["tools_config"]["api_tools"] = build_tools()
 task["tools_config"]["llm_agent"]["llm_config"].update(max_tokens=300, temperature=0.1)
-task["task_config"].update(call_terminate=420, hangup_after_silence=20,
+task["task_config"].update(call_terminate=420, hangup_after_silence=35,
+                           discard_pre_welcome_utterance=True,  # the mic can hear our own greeting
+                           trigger_user_online_message_after=18,
                            hangup_after_LLMCall=True, call_cancellation_prompt=HANG_UP_WHEN)
 
 body = {
