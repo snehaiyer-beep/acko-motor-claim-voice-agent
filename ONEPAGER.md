@@ -21,4 +21,4 @@ A human call: 6 minutes x Rs 27 (a vendor's rate, edesy.in) = about Rs 160.
 Buyer: head of customer support. Pilot: 4 weeks, go only if 60% of calls finish without a human, no claim is filed without a clear yes, nothing is shared with the wrong caller, and median reply delay is under 1.5 seconds.
 
 ## Limits
-Handoff is simulated (reason, hang up, log); not yet checked on a voice call. No voice call tested yet. Claim ownership is enforced by the prompt, not the API.
+Handoff is simulated (reason, hang up, log); the agent did not end every web call itself. Interruption is not yet tested. Claim ownership is enforced by the prompt, not the API.

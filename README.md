@@ -51,7 +51,7 @@ flowchart LR
 3. The "Handoff reason" extraction was added once through the Bolna API (Extractions tab), not by the script.
 
 ## Tests
-Text chat: 19 of 19 testable cases passed, after fixes. 2 cases need a voice call. Details in [evals.md](evals.md).
+Tested in text chat and by web call. Some cases are only checked in text chat, and the latest fixes are not all re-run by voice. Details in [evals.md](evals.md).
 
 ## Latency and cost
 | Measure | Value |
@@ -60,8 +60,8 @@ Text chat: 19 of 19 testable cases passed, after fixes. 2 cases need a voice cal
 | Cost per minute shown by Bolna | $0.06 |
 
 ## Known limits
-- No voice call has been logged in the test results yet.
-- Handoff is simulated. Hang-up and call logging have not yet been checked on a voice call.
+- Interrupting the agent has not been tested by web call.
+- Handoff is simulated. The agent ended some web calls itself after the handoff line, not all.
 - Claim filing was not re-run after the latest prompt changes.
 - The agent confirms relative dates such as "yesterday" before the read-back.
 - Ownership of a claim is checked by the prompt, not by the API. In production the API should enforce it.
