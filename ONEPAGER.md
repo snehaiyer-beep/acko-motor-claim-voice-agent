@@ -20,6 +20,8 @@ A human call: 6 minutes x Rs 27 (a vendor's rate, edesy.in) = about Rs 160.
 | Agent cost on all calls | Rs 11.6 lakh |
 | Net saving | Rs 26.8 lakh |
 
+Sensitivity (estimate): break-even if 18% of calls finish without a human (Rs 29 / Rs 160). If a human call costs Rs 80, not Rs 160, the saving falls to about Rs 7.6 lakh a month.
+
 Buyer: head of customer support. Pilot: 4 weeks, go only if 60% of calls finish without a human, no claim is filed without a clear yes, nothing is shared with the wrong caller, and median reply delay is under 1.5 seconds.
 
 ## Limits

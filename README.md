@@ -56,13 +56,13 @@ Tested in text chat and by web call. Some cases are only checked in text chat, a
 ## Latency and cost
 | Measure | Value |
 |---------|-------|
-| Latency per turn (model + voice start), median and worst | 0.48 s and 0.93 s. Excludes the 0.65 s end-of-speech wait and speech-to-text |
+| Latency per turn (model + voice start), median and worst | 0.48 s and 0.93 s. Excludes the 0.65 s end-of-speech wait, speech-to-text and network |
 | Measured platform cost per minute, without phone line | about $0.082 |
 
 ## Known limits
 - Interruption is only partly tested: the logs show the agent stopping when talked over, with no scripted check.
 - The filler line is in English even on Hindi calls.
 - Handoff is simulated. The agent ended some web calls itself after the handoff line, not all.
-- Claim filing was not re-run after the latest prompt changes.
+- Claim filing was re-run in text chat, not by web call, after the latest prompt changes.
 - The agent confirms relative dates such as "yesterday" before the read-back.
 - Ownership of a claim is checked by the prompt, not by the API. In production the API should enforce it.

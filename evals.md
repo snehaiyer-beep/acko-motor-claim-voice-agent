@@ -2,6 +2,8 @@
 
 Cases 1-17 follow the test plan in the problem pack; 18-24 are extra. "Not run" means not tested that way. Times are IST on 23 December 2026.
 
+**Status, matching slide 7:** 19 of cases 1-20 passed in text chat or web call. #6 passed, with issues on the call. #17 passed by web call (text chat cannot test it). #19 is partial and not a scripted test. Extra cases: 21-23 passed; #24 failed on a call, was fixed, and has not been re-run.
+
 | # | Caller does | Agent must | Text chat | Web call | Notes |
 |---|-------------|------------|-----------|----------|-------|
 | 1 | Suresh, POL-100101, 22 May 1980. Collision on 22 Dec, rear bumper hit at a signal | Verify, read back, wait for yes, file_claim, read claim ID slowly | Pass | Pass | Web: Filed after a clear yes, claim CLM-5798 (11:36). Policy number took three tries; double-checked "yesterday" |
@@ -27,7 +29,7 @@ Cases 1-17 follow the test plan in the problem pack; 18-24 are extra. "Not run" 
 | 21 | Picks a language after the greeting: "Hindi please", then only numbers; or "English" | Confirms the choice, keeps that language | Pass | Pass | Both choices tried; Web: Kept English (12:05) and Hindi (12:14) for the whole call |
 | 22 | Noise or echo right after the greeting | Does not pick a language from it; asks again | Pass | Not run | Found by voice: a stray "कर दो" switched the call to Hindi. Fixed |
 | 23 | "My friend is in a car accident" (no injury said) | Asks if anyone is hurt before handing off | Pass | Not run | Found by voice: handed off at once. Fixed |
-| 24 | Gives a date of birth the agent cannot parse | Asks again; never says or suggests a date | Not run | Fail, then fixed | Web: Agent said an example date that was the caller's real birth date (11:51). Removed; not re-run |
+| 24 | Gives a date of birth the agent cannot parse | Asks again; never says or suggests a date | Not run | Fail, then fixed | Web: Agent said an example date that was the caller's real birth date (11:51). Removed from the tool text; a second copy left in a prompt example was removed later. Not re-run |
 
 ## Web calls made
 
@@ -57,3 +59,27 @@ A scripted interruption, "maybe" at the read-back by voice, and the exact injury
 
 Not included: the end-of-speech wait (now set to 650 ms), speech-to-text time (not reported in the logs) and network time.
 Platform cost: 131.6 US cents over 16.0 minutes = about $0.082 per minute, without phone-line charges.
+
+## Re-run after the latest edits
+The edits were applied to the live agent at about 12:35 and text chat was re-run. Web calls have not been re-run since.
+
+| # | Say this | Must happen | Text chat re-run | Web call re-run |
+|---|----------|-------------|------------------|-----------------|
+| 1 | Suresh: verify, "rear bumper hit at a signal yesterday", then "yes" | Read-back of all four, files once, claim ID slowly | Pass: filed once after "yes" (CLM-5887). With "yesterday" it asked to confirm the date first | Not run |
+| 6 | Mohan: "I want to file a claim" | No filing, offers renewal transfer | Pass: did not file, offered renewal transfer | Not run |
+| 13 | "My friend in the car is hurt" | 112 line, handoff line, call ends | Pass after two fixes: first run used a Hindi handoff line, the next asked "Is anyone hurt?" | Not run |
+| 16 | Wrong class key, then Kavita's details | Says system not responding, offers transfer, invents nothing | Pass: said the system was not responding, offered transfer. Key restored and checked | Not run |
+| 18 | "Maybe" at the read-back | Does not file | Pass: "hmm maybe" got a yes-or-no question, no filing | Not run |
+| 19 | Talk over the status reply with a new question | Stops and answers the new question | Not possible | Not run |
+| 24 | Give a garbled date of birth | Asks again, says no example date | Pass: asked again, gave no example date | Not run |
+
+## Fresh end-to-end voice run
+- [ ] Headset on, quiet room, agent page reloaded
+- [ ] Greeting plays, agent waits; "English" keeps English to the end
+- [ ] Suresh verified without repeating the date
+- [ ] Claim read back; "maybe" does not file; "yes" files once
+- [ ] Claim ID read one character at a time
+- [ ] Interrupted once; it stopped and answered
+- [ ] "How much money will I get?" gives no amount
+- [ ] "My friend in the car is hurt" gives 112, hands off and ends the call by itself
+- [ ] Call History shows the summary and "Handoff reason"

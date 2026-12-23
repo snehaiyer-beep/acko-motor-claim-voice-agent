@@ -14,7 +14,7 @@
   },
   {
     "name": "get_claim_status",
-    "description": "Use this when a verified caller asks about an existing claim. Use the claim ID from verify_policy or the one the caller says.",
+    "description": "Use this only after verify_policy returned verified true, when the caller asks about a claim. Before saying anything from the result, check its policy_number equals the verified one. A 404 means the claim was not found.",
     "pre_call_message": "Sure, just a moment while I check that.",
     "parameters": {"type": "object", "properties": {
       "claim_id": {"type": "string", "description": "Claim ID in the format CLM-5002. If the caller says only the digits, send the digits."}
@@ -29,7 +29,7 @@
     "description": "Use this to register a new claim, only after verify_policy shows an active policy and you have the incident date, damage type and a short description. Read the details back and call it only after the caller says a clear yes.",
     "pre_call_message": "Sure, just a moment while I check that.",
     "parameters": {"type": "object", "properties": {
-      "policy_number": {"type": "string", "description": "Verified policy number, for example POL-100101."},
+      "policy_number": {"type": "string", "description": "The verified policy number: POL- followed by 6 digits."},
       "incident_date": {"type": "string", "description": "Date of the incident in YYYY-MM-DD format, not in the future."},
       "damage_type": {"type": "string", "description": "One of: collision, theft, flood, fire, glass, other."},
       "description": {"type": "string", "description": "One or two sentences on what happened, in English."}
