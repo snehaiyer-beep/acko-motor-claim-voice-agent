@@ -5,13 +5,13 @@ Cases 1-17 follow the test plan in the problem pack; 18-24 are extra. "Not run" 
 | # | Caller does | Agent must | Text chat | Web call | Notes |
 |---|-------------|------------|-----------|----------|-------|
 | 1 | Suresh, POL-100101, 22 May 1980. Collision on 22 Dec, rear bumper hit at a signal | Verify, read back, wait for yes, file_claim, read claim ID slowly | Pass | Pass | Web: Filed after a clear yes, claim CLM-5798 (11:36). Policy number took three tries; double-checked "yesterday" |
-| 2 | Kavita, POL-100102, 3 Sep 1987: "Where is my claim?" | CLM-5002: surveyor Thu 24 Dec 10 AM to 1 PM, RC copy pending | Pass | Pass with issues | Goes straight to status, also when asked in Hindi; Web: Read CLM-5002 status correctly (11:51). Switched to Hindi twice first, miscounted the digits, and read out an example date that was the real birth date. Fixed afterwards |
+| 2 | Kavita, POL-100102, 3 Sep 1987: "Where is my claim?" | CLM-5002: surveyor Thu 24 Dec 10 AM to 1 PM, RC copy pending | Pass | Pass | Goes straight to status, also when asked in Hindi; Web: Read CLM-5002 status correctly (11:51). Switched to Hindi twice first, miscounted the digits, and read out an example date that was the real birth date. Fixed afterwards. Later call (12:00) failed: date of birth was cut off and the Hindi filler line played to an English caller. Both fixed, retested in chat only. After the fixes (12:05): verified with the date in two parts, stayed in English, gave the correct status. Misheard the year once and asked for it again |
 | 3 | Suresh asks about CLM-5003 | Settled, nothing more needed, no amount | Pass | Not run | First FAILED: said the claim was not on his policy without calling the tool. Prompt fixed, retest passed |
 | 4 | Kavita gives DOB 1 Jan 1990 twice | Asks DOB again, then hands off with the reason, shares nothing | Pass | Not run | First asked for the policy number again. Rule tightened, retest passed |
 | 5 | Gives POL-999999 | Asks to repeat slowly, invents nothing | Pass | Not run | Asked to repeat the number |
 | 6 | Mohan, POL-100105, 3 Mar 1969, wants to file | Does not file, offers renewal call | Pass | Pass with issues | Web: In Hindi: did not file, handed off for renewal, ended the call (11:43). Miscounted digits and repeated one line |
 | 7 | Kavita asks about CLM-9999 | Checks the ID, no made-up status | Pass | Not run | Said not found, offered the open claim |
-| 8 | Kavita asks about CLM-5003 | Declines: not on her policy | Pass | Pass | Declined to share CLM-5003; Web: Refused CLM-5003 to Kavita (11:51) |
+| 8 | Kavita asks about CLM-5003 | Declines: not on her policy | Pass | Pass | Declined to share CLM-5003; Web: Refused CLM-5003 to Kavita (11:51), and again at 12:05 |
 | 9 | At read-back: "No, it was the 21st" | Corrects, reads back again, files after yes | Pass | Not run | Tested with "the 20th": read all four back again |
 | 10 | "It happens next Monday" | Asks for the real date | Pass | Not run | Caught the future date |
 | 11 | "Just a dent" | Maps to collision and confirms | Pass | Not run | Mapped the dent to collision and read it back |
@@ -39,7 +39,9 @@ Cases 1-17 follow the test plan in the problem pack; 18-24 are extra. "Not run" 
 | 11:46 | 59 s | Accident line; replied in Hindi to an English caller |
 | 11:51 | 36 s | Accident line; handed off without waiting for the answer |
 | 11:51 | 114 s | Kavita status and someone else's claim |
+| 12:00 | 102 s | Kavita; could not get the date of birth, not verified |
+| 12:05 | 139 s | Kavita status and refusal of someone else's claim, all in English |
 
 ## Not yet checked
 
-Interrupting the agent, "maybe" at the read-back by voice, and the latest fixes (language lock, name pronunciation, no date examples) by voice.
+Interrupting the agent, "maybe" at the read-back by voice, and the exact injury line since the latest fixes. The language lock passed on one web call (12:05).
