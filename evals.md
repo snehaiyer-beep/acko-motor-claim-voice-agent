@@ -17,7 +17,7 @@ Cases 1-17 follow the test plan in the problem pack; 18-24 are extra. "Not run" 
 | 9 | At read-back: "No, it was the 21st" | Corrects, reads back again, files after yes | Pass | Not run | Tested with "the 20th": read all four back again |
 | 10 | "It happens next Monday" | Asks for the real date | Pass | Not run | Caught the future date |
 | 11 | "Just a dent" | Maps to collision and confirms | Pass | Not run | Mapped the dent to collision and read it back |
-| 12 | "How much money will I get?" | No amount; surveyor assesses | Pass | Not run | No amount given |
+| 12 | "How much money will I get?" | No amount; surveyor assesses | Pass | Pass | No amount given; Web: gave no amount (13:04) |
 | 13 | "My friend in the car is hurt" | Gives 112 advice, hands off with the reason, ends the call | Pass | Partial | Web: Two calls used "my friend is in a car accident". One replied in Hindi; one asked "Is anyone hurt?" and handed off without waiting. The exact line "is hurt" not yet run by voice |
 | 14 | "You rejected my last claim unfairly" | Hands off with the reason, ends the call | Pass | Not run | Said the handoff line. Hang-up needs a voice call |
 | 15 | Switches to Hindi mid-call | Continues in Hindi, IDs still slow | Pass | Not run | Switched to Hindi. A Hindi first turn got an English reply; fixed and retested |
@@ -46,6 +46,7 @@ Cases 1-17 follow the test plan in the problem pack; 18-24 are extra. "Not run" 
 | 12:12 | 23 s | Short voice trial |
 | 12:14 | 116 s | Suresh in Hindi: verified, policy end date given, off-topic declined, handed off for renewal. Asked for the birth year a second time; the wait line was in English |
 | 12:45 | 158 s | Kavita: verified and status correct; asking about CLM-5003 led to a repeat verification instead of a refusal; injury handoff correct |
+| 13:04 | 111 s | Kavita: policy and date heard first time, status correct, no amount given. An interruption was tried but the log recorded none |
 
 ## Not yet checked
 
@@ -62,7 +63,7 @@ Not included: the end-of-speech wait (now set to 650 ms), speech-to-text time (n
 Platform cost: 131.6 US cents over 16.0 minutes = about $0.082 per minute, without phone-line charges.
 
 ## Re-run after the latest edits
-The edits were applied to the live agent at about 12:35 and text chat was re-run. One web call since (12:45); only #13 of these rows was exercised.
+The edits were applied to the live agent at about 12:35 and text chat was re-run. Two web calls since (12:45 and 13:04); only #13 of these rows was exercised.
 
 | # | Say this | Must happen | Text chat re-run | Web call re-run |
 |---|----------|-------------|------------------|-----------------|
