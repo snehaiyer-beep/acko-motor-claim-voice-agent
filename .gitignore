@@ -1,0 +1,11 @@
+# secrets
+.env
+.env.*
+*.key
+
+# local files
+__pycache__/
+.claude/
+
+# pitch deck is submitted separately
+deck/
