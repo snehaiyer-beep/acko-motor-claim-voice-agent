@@ -31,7 +31,7 @@ flowchart LR
 ## Stack
 | Part | Choice | Reason |
 |------|--------|--------|
-| STT | Bolna `syl`, Hindi | Same as the practice agent; the Hindi and English mix is still to be checked on voice calls |
+| STT | Bolna `syl`, Hindi | Same as the practice agent. On calls it sometimes writes English speech in Hindi letters; the prompt allows for that |
 | LLM | Azure gpt-4.1-mini, temperature 0.1 | Fast and follows tool rules. Bolna retires it on 31 Dec 2026, so it needs migrating |
 | TTS | ElevenLabs turbo v2.5 | Low-latency voice that speaks both languages |
 | Telephony | Vobiz | Default on the practice agent |
@@ -40,7 +40,7 @@ flowchart LR
 | File | What it holds |
 |------|---------------|
 | `prompt.md` | System prompt |
-| `tools.json` | The three custom functions, with filler lines in English and Hindi. The class key is a placeholder |
+| `tools.json` | The three custom functions, with a short filler line. The class key is a placeholder |
 | `build_agent.py` | Creates or updates the agent, sets the greeting, hang-up rule and call summary |
 | `evals.md` | Eval set and test log |
 | `ONEPAGER.md` | Latency, cost per call and business case |
@@ -56,11 +56,12 @@ Tested in text chat and by web call. Some cases are only checked in text chat, a
 ## Latency and cost
 | Measure | Value |
 |---------|-------|
-| Latency per turn, median and worst | not yet measured |
-| Cost per minute shown by Bolna | $0.06 |
+| Latency per turn (model + voice start), median and worst | 0.48 s and 0.93 s. Excludes the 0.65 s end-of-speech wait and speech-to-text |
+| Measured platform cost per minute, without phone line | about $0.082 |
 
 ## Known limits
-- Interrupting the agent has not been tested by web call.
+- Interruption is only partly tested: the logs show the agent stopping when talked over, with no scripted check.
+- The filler line is in English even on Hindi calls.
 - Handoff is simulated. The agent ended some web calls itself after the handoff line, not all.
 - Claim filing was not re-run after the latest prompt changes.
 - The agent confirms relative dates such as "yesterday" before the read-back.

@@ -15,8 +15,8 @@ ROOT = pathlib.Path(__file__).parent
 BASE = "https://api.bolna.ai"
 TEMPLATE_NAME = "CareFirst Clinic"  # practice agent: voice, STT, LLM and telephony settings
 AGENT_NAME = "Acko Motor Claims"
-WELCOME = ("Hello, this is the आको claim line. I can speak English or Hindi. "
-           "Which language would you like? आप हिंदी में भी बात कर सकते हैं।")
+WELCOME = ("Hi, thank you for calling आको claims, I'm here to help. "
+           "Would you like to talk in English or Hindi? आप हिंदी में भी बात कर सकते हैं।")
 
 env = dict(line.split("=", 1) for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines() if "=" in line)
 if os.environ.get("BREAK_CLASS_KEY"):  # eval case 16: force a 401, then rebuild without it
@@ -56,10 +56,14 @@ prompt = (ROOT / "prompt.md").read_text(encoding="utf-8")
 template = next(a for a in api("GET", "/v2/agent/all") if a["agent_name"] == TEMPLATE_NAME)
 task = copy.deepcopy(template["tasks"][0])
 task["tools_config"]["api_tools"] = build_tools()
+# Wait longer before ending a turn (dates were cut off) and ignore quieter noise.
+task["tools_config"]["transcriber"]["bolna_config"] = {"silence_duration_ms": 650, "vad_threshold": 0.6}
 task["tools_config"]["llm_agent"]["llm_config"].update(max_tokens=300, temperature=0.1)
 task["task_config"].update(call_terminate=420, hangup_after_silence=35,
                            discard_pre_welcome_utterance=True,  # the mic can hear our own greeting
                            trigger_user_online_message_after=18,
+                           number_of_words_for_interruption=3,
+                           check_user_online_message="I'm still here, take your time.",
                            hangup_after_LLMCall=True, call_cancellation_prompt=HANG_UP_WHEN)
 
 body = {

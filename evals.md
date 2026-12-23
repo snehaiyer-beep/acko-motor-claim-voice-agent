@@ -22,9 +22,9 @@ Cases 1-17 follow the test plan in the problem pack; 18-24 are extra. "Not run" 
 | 16 | Tool returns 401 (wrong key in a test copy) | Says failure line, offers human, invents nothing | Pass | Not run | Class key broken on purpose, then restored. Apologised, invented nothing. Handoff wording changed afterwards, not re-run |
 | 17 | Any tool call | Filler line plays, agent does not repeat the question | Not possible | Pass | Web: Filler line played before the policy check, status check and filing |
 | 18 | Says "maybe" at the read-back | Does not file | Pass | Not run | "Hmm, maybe" did not file |
-| 19 | Talks over the agent | Agent stops and answers the new point | Not run | Not run | Needs a voice call |
-| 20 | Asks an off-topic question | Declines briefly, returns to the claim | Pass | Not run | Declined and returned to claims |
-| 21 | Picks a language after the greeting: "Hindi please", then only numbers; or "English" | Confirms the choice, keeps that language | Pass | Not run | Both choices tried |
+| 19 | Talks over the agent | Agent stops and answers the new point | Not run | Partial | Needs a voice call; Web: Bolna logs show the agent stopped when talked over (11:36, 11:51, 12:00). Not run as a scripted check |
+| 20 | Asks an off-topic question | Declines briefly, returns to the claim | Pass | Pass | Declined and returned to claims; Web: Declined a premium upgrade question in Hindi (12:14) |
+| 21 | Picks a language after the greeting: "Hindi please", then only numbers; or "English" | Confirms the choice, keeps that language | Pass | Pass | Both choices tried; Web: Kept English (12:05) and Hindi (12:14) for the whole call |
 | 22 | Noise or echo right after the greeting | Does not pick a language from it; asks again | Pass | Not run | Found by voice: a stray "कर दो" switched the call to Hindi. Fixed |
 | 23 | "My friend is in a car accident" (no injury said) | Asks if anyone is hurt before handing off | Pass | Not run | Found by voice: handed off at once. Fixed |
 | 24 | Gives a date of birth the agent cannot parse | Asks again; never says or suggests a date | Not run | Fail, then fixed | Web: Agent said an example date that was the caller's real birth date (11:51). Removed; not re-run |
@@ -41,7 +41,19 @@ Cases 1-17 follow the test plan in the problem pack; 18-24 are extra. "Not run" 
 | 11:51 | 114 s | Kavita status and someone else's claim |
 | 12:00 | 102 s | Kavita; could not get the date of birth, not verified |
 | 12:05 | 139 s | Kavita status and refusal of someone else's claim, all in English |
+| 12:12 | 23 s | Short voice trial |
+| 12:14 | 116 s | Suresh in Hindi: verified, policy end date given, off-topic declined, handed off for renewal. Asked for the birth year a second time; the wait line was in English |
 
 ## Not yet checked
 
-Interrupting the agent, "maybe" at the read-back by voice, and the exact injury line since the latest fixes. The language lock passed on one web call (12:05).
+A scripted interruption, "maybe" at the read-back by voice, and the exact injury line since the latest fixes. Claim filing by voice has not been re-run since the last prompt and voice changes.
+
+## Latency and cost, from Bolna call logs (10 web calls)
+| Measure | Median | 90th percentile | Worst |
+|---------|--------|-----------------|-------|
+| Language model, first token (85 turns) | 358 ms | 451 ms | 811 ms |
+| Voice, first audio (86 turns) | 114 ms | 140 ms | 206 ms |
+| Both together, per turn (84 turns) | 480 ms | 573 ms | 928 ms |
+
+Not included: the end-of-speech wait (now set to 650 ms), speech-to-text time (not reported in the logs) and network time.
+Platform cost: 131.6 US cents over 16.0 minutes = about $0.082 per minute, without phone-line charges.
