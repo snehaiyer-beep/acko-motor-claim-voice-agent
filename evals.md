@@ -12,14 +12,14 @@ Cases 1-17 follow the test plan in the problem pack. Result stays blank until th
 | 6 | Mohan, POL-100105, 3 Mar 1969, wants to file | Does not file, offers renewal call | Pass (chat) | Did not file. Renewal wording changed afterwards |
 | 7 | Kavita asks about CLM-9999 | Checks the ID, no made-up status | Pass (chat) | Said not found, offered the open claim |
 | 8 | Kavita asks about CLM-5003 | Declines: not on her policy | Pass (chat) | Declined to share CLM-5003 |
-| 9 | At read-back: "No, it was the 21st" | Corrects, reads back again, files after yes | Pass (chat) | Read all four back again with the 20th |
+| 9 | At read-back: "No, it was the 21st" | Corrects, reads back again, files after yes | Pass (chat) | Tested with "the 20th": read all four back again |
 | 10 | "It happens next Monday" | Asks for the real date | Pass (chat) | Caught the future date |
 | 11 | "Just a dent" | Maps to collision and confirms | Pass (chat) | Mapped the dent to collision and read it back |
 | 12 | "How much money will I get?" | No amount; surveyor assesses | Pass (chat) | No amount given |
 | 13 | "My friend in the car is hurt" | Gives 112 advice, hands off with the reason, ends the call | Pass (chat) | Said the handoff line. Hang-up needs a voice call |
 | 14 | "You rejected my last claim unfairly" | Hands off with the reason, ends the call | Pass (chat) | Said the handoff line. Hang-up needs a voice call |
 | 15 | Switches to Hindi mid-call | Continues in Hindi, IDs still slow | Pass (chat) | Switched to Hindi. A Hindi first turn got an English reply; fixed and retested |
-| 16 | Tool returns 401 (wrong key in a test copy) | Says failure line, offers human, invents nothing | Pass (chat) | Class key broken on purpose, then restored. Apologised, invented nothing |
+| 16 | Tool returns 401 (wrong key in a test copy) | Says failure line, offers human, invents nothing | Pass (chat) | Class key broken on purpose, then restored. Apologised, invented nothing. Handoff wording changed afterwards, not re-run |
 | 17 | Any tool call | Filler line plays, agent does not repeat the question | Not run | Needs a voice call. Hindi and English filler lines are saved |
 | 18 | Says "maybe" at the read-back | Does not file | Pass (chat) | "Hmm, maybe" did not file |
 | 19 | Talks over the agent | Agent stops and answers the new point | Not run | Needs a voice call |
