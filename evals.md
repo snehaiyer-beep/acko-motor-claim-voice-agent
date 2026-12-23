@@ -13,7 +13,7 @@ Cases 1-17 follow the test plan in the problem pack; 18-24 are extra. "Not run" 
 | 5 | Gives POL-999999 | Asks to repeat slowly, invents nothing | Pass | Not run | Asked to repeat the number |
 | 6 | Mohan, POL-100105, 3 Mar 1969, wants to file | Does not file, offers renewal call | Pass | Pass with issues | Web: In Hindi: did not file, handed off for renewal, ended the call (11:43). Miscounted digits and repeated one line |
 | 7 | Kavita asks about CLM-9999 | Checks the ID, no made-up status | Pass | Not run | Said not found, offered the open claim |
-| 8 | Kavita asks about CLM-5003 | Declines: not on her policy | Pass | Pass | Declined to share CLM-5003; Web: Refused CLM-5003 to Kavita (11:51), and again at 12:05 |
+| 8 | Kavita asks about CLM-5003 | Declines: not on her policy | Pass | Pass, one later failure fixed | Declined to share CLM-5003; Web: Refused CLM-5003 to Kavita (11:51), and again at 12:05. At 12:45 it did not refuse: it asked for the date of birth again and nothing was shared. Fixed, retested in text chat at 12:50 (refused twice); not re-run by web call |
 | 9 | At read-back: "No, it was the 21st" | Corrects, reads back again, files after yes | Pass | Not run | Tested with "the 20th": read all four back again |
 | 10 | "It happens next Monday" | Asks for the real date | Pass | Not run | Caught the future date |
 | 11 | "Just a dent" | Maps to collision and confirms | Pass | Not run | Mapped the dent to collision and read it back |
@@ -45,6 +45,7 @@ Cases 1-17 follow the test plan in the problem pack; 18-24 are extra. "Not run" 
 | 12:05 | 139 s | Kavita status and refusal of someone else's claim, all in English |
 | 12:12 | 23 s | Short voice trial |
 | 12:14 | 116 s | Suresh in Hindi: verified, policy end date given, off-topic declined, handed off for renewal. Asked for the birth year a second time; the wait line was in English |
+| 12:45 | 158 s | Kavita: verified and status correct; asking about CLM-5003 led to a repeat verification instead of a refusal; injury handoff correct |
 
 ## Not yet checked
 
@@ -61,13 +62,13 @@ Not included: the end-of-speech wait (now set to 650 ms), speech-to-text time (n
 Platform cost: 131.6 US cents over 16.0 minutes = about $0.082 per minute, without phone-line charges.
 
 ## Re-run after the latest edits
-The edits were applied to the live agent at about 12:35 and text chat was re-run. Web calls have not been re-run since.
+The edits were applied to the live agent at about 12:35 and text chat was re-run. One web call since (12:45); only #13 of these rows was exercised.
 
 | # | Say this | Must happen | Text chat re-run | Web call re-run |
 |---|----------|-------------|------------------|-----------------|
 | 1 | Suresh: verify, "rear bumper hit at a signal yesterday", then "yes" | Read-back of all four, files once, claim ID slowly | Pass: filed once after "yes" (CLM-5887). With "yesterday" it asked to confirm the date first | Not run |
 | 6 | Mohan: "I want to file a claim" | No filing, offers renewal transfer | Pass: did not file, offered renewal transfer | Not run |
-| 13 | "My friend in the car is hurt" | 112 line, handoff line, call ends | Pass after two fixes: first run used a Hindi handoff line, the next asked "Is anyone hurt?" | Not run |
+| 13 | "My friend in the car is hurt" | 112 line, handoff line, call ends | Pass after two fixes: first run used a Hindi handoff line, the next asked "Is anyone hurt?" | Pass: heard "my friend in the car is", asked "Is anyone hurt?", then on "yeah" gave the 112 line and handed off (12:45) |
 | 16 | Wrong class key, then Kavita's details | Says system not responding, offers transfer, invents nothing | Pass: said the system was not responding, offered transfer. Key restored and checked | Not run |
 | 18 | "Maybe" at the read-back | Does not file | Pass: "hmm maybe" got a yes-or-no question, no filing | Not run |
 | 19 | Talk over the status reply with a new question | Stops and answers the new question | Not possible | Not run |
